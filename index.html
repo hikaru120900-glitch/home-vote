@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホームで一票｜横浜・駅ホーム内投票シミュレーター</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e42;background:#f4f6f6;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--teal:#00786c;--line:#d9e2e4;--muted:#516779;--navy:#183349}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;font-weight:650}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d78311;outline-offset:3px}svg{vertical-align:middle}h1,h2,h3,p{margin:0}a{color:var(--teal);text-underline-offset:3px}.wrap{width:min(1180px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.row,header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}header .wrap{height:72px}.brand{font-size:21px;font-weight:850;display:flex;align-items:center;gap:11px;letter-spacing:.04em}.brand svg{background:var(--teal);color:white;border-radius:12px;padding:6px;width:42px;height:42px}.beta{font-size:11px;background:#edf1f3;padding:3px 8px;border-radius:5px;color:#536476}.help,.action{background:white;border:1px solid #ccd7dc;border-radius:9px;padding:8px 14px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.intro{margin:30px auto 22px}.eyebrow{font-size:12px;font-weight:750;color:var(--teal);letter-spacing:.12em;margin-bottom:5px}h1{font-size:clamp(24px,2.4vw,34px);line-height:1.45;letter-spacing:.01em}.intro p{margin-top:5px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.36fr 1fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 7px #1e394708}.mapBox{position:relative;min-height:510px;overflow:hidden;background:#e9f0ec;isolation:isolate}.maphead{position:absolute;top:20px;left:20px;z-index:4}.maphead b{font-size:17px}.maphead span{display:block;font-size:12px;color:#426172}.maphead>*{text-shadow:0 0 4px white,0 0 7px white}.mapfoot{position:absolute;bottom:14px;right:16px;font-size:11px;color:#476370;background:#ffffffdf;border-radius:7px;padding:6px 10px}.mapfoot span{display:inline-block;margin:0 3px 2px 6px;width:20px;height:4px;border-radius:3px}.geoBtn{position:absolute;right:14px;top:14px;z-index:5;box-shadow:0 2px 4px #2339aa08}.art,.tiles,.rail,.pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tiles{opacity:.85;overflow:hidden}.tiles img{position:absolute;display:block}.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.pin i{width:23px;height:23px;background:white;border:5px solid #183349;border-radius:50%;box-shadow:0 0 0 3px #ffffffdc,0 2px 8px #26415a55}.pin span{position:absolute;white-space:nowrap;font-size:15px;line-height:1.4;padding:6px 11px;color:#19364a;background:#fff;border-radius:9px;box-shadow:0 2px 7px #30445522;bottom:39px}.pin.below span{top:39px;bottom:auto}.pin[aria-pressed=true]{z-index:3}.pin[aria-pressed=true] i{width:29px;height:29px;border:6px solid #007c70;box-shadow:0 0 0 3px white,0 0 0 11px #00867430}.pin[aria-pressed=true] span{background:var(--teal);color:white}.pin:hover span{transform:translateY(-2px)}.pin small{color:#da7233;margin-left:5px}.pin[aria-pressed=true] small{color:#ffdf91}.info{padding:23px 26px}.tag{font-size:12px;color:var(--teal);background:#e0f4ee;font-weight:700;border-radius:6px;padding:4px 9px}h2{font-size:24px;line-height:1.35}h3{font-size:17px}.note,small{font-size:12px;color:var(--muted)}.caption{font-size:13px;color:var(--muted);margin-top:6px}.metric{background:#eaf7f3;padding:17px 19px;border-radius:12px;margin:18px 0 14px}.big{font-size:clamp(36px,3.5vw,49px);font-weight:780;color:var(--teal);line-height:1.25;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.unit{font-size:14px;color:var(--teal);margin-left:6px;font-weight:700}.metric .row{align-items:baseline;flex-wrap:wrap;gap:2px}.metric p{font-size:13px;font-weight:650}.metric .note{margin-top:3px}.n{font-size:20px;font-weight:750}.track{height:9px;border-radius:20px;background:#e4eaed;margin:8px auto;overflow:hidden}.fill{background:var(--teal);height:100%;transition:width .25s;border-radius:20px}.link{font-size:13px;padding:0;color:var(--teal);font-weight:750}.vote{background:#17364b;color:white;border-radius:11px;width:100%;padding:12px 2px;font-size:15px;margin:18px 0 7px;display:flex;align-items:center;justify-content:center;gap:9px}.vote[aria-pressed=true]{background:#00796a}.vote svg,.help svg,.geoBtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}.center{text-align:center}.toggle{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer}input{accent-color:var(--teal)}input[type=checkbox]{width:17px;height:17px}.config,.compare{margin-top:20px;padding:22px 26px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:15px 0 8px}.controls label{font-size:14px;font-weight:600}.controls output{font-size:18px;font-weight:750;color:var(--teal)}input[type=range]{width:100%;margin:10px 0 0}.bars{display:grid;gap:2px;margin-top:12px}.bar{display:grid;grid-template-columns:135px 1fr 65px 85px;align-items:center;text-align:right;gap:16px;padding:8px 10px;border-radius:7px;font-size:14px}.bar:hover,.bar.active{background:#edf7f4}.bar span:first-child{text-align:left}.bar .track{width:100%}.bar .fill{background:#578399}.bar.active .fill{background:var(--teal)}footer{padding:22px 0 35px;color:#647785;font-size:12px}dialog{border:0;border-radius:18px;color:inherit;padding:0;max-width:min(690px,95%);width:100%;max-height:88dvh;box-shadow:0 16px 80px #112a3f33}dialog::backdrop{background:#07233575}.dhead{position:sticky;top:0;background:white;padding:18px 23px;border-bottom:1px solid var(--line);z-index:2}.dhead h2{font-size:19px}.close{font-size:23px;line-height:1.2}.body{padding:20px 24px 25px;font-size:14px}.body p,.body ul{margin:7px 0 15px}.body ul{padding-left:20px}.body h3{margin-top:18px}.body h3:first-child{margin-top:0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;margin:12px 0 16px;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;border-bottom:1px solid #e2e7ea}th{font-size:12px;background:#f1f5f6}.ok{color:var(--teal);font-weight:700}.badge{display:inline-block;background:#fff1d9;color:#81420c;border-radius:6px;font-size:12px;padding:3px 8px;font-weight:600}.group{margin:16px 0 4px;font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap}.msg{color:#90410a;white-space:pre-line}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:700}.cmpLabel{font-weight:500;color:#536576;font-size:12px}.mono{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr;gap:12px}.info{padding:18px}.wrap{width:95%}.controls{gap:19px}.maphead{top:14px;left:12px}.maphead b{font-size:15px}.pin span{font-size:13px}.intro p{font-size:14px}.mapBox{min-height:430px}.geoBtn{padding:7px 9px;font-size:12px}.config,.compare{padding:18px}}
+@media(max-width:740px){.wrap{width:92%}header .wrap{height:60px}.brand{font-size:17px;gap:7px}.brand svg{width:34px;height:34px}.beta{display:none}.help{padding:7px 9px;font-size:12px}.grid,.controls{grid-template-columns:1fr}.intro{margin:19px auto 15px}.intro p{font-size:13px}.eyebrow{font-size:10px}h1{font-size:clamp(19px,5.25vw,27px)}.mapBox{min-height:0;height:clamp(326px,88vw,430px)}.mapfoot{font-size:10px;bottom:8px;right:8px;padding:3px 6px}.maphead span{font-size:11px}.pin span{font-size:12px;padding:4px 7px;bottom:38px}.pin.below span{top:38px}.pin i{height:20px;width:20px;border-width:4px}.pin[aria-pressed=true] i{width:25px;height:25px}.pin.below:last-child span{transform:translateX(5px)}.pin:nth-child(3) span{transform:translateX(21px)}.info h2{font-size:22px}.bar{grid-template-columns:100px 1fr 46px 48px;gap:6px;padding:7px 3px;font-size:12px}.compare h3{font-size:15px}.controls{gap:12px}.metric{padding:13px 15px;margin:12px 0}.compare,.config{margin-top:14px}.body{padding:16px}.dhead{padding:15px}.body table{font-size:13px}.help svg{width:16px}.config .note{line-height:1.6}.row{gap:6px}.action{padding:7px 10px}.unit{font-size:13px}}
+
+.mapBox.real .pin:nth-child(2) span{bottom:69px}.mapBox.real .pin:nth-child(4) span{transform:translateX(-17px)}.bar{grid-template-columns:125px 1fr 88px 88px 100px;gap:12px;width:100%;font-variant-numeric:tabular-nums}
+.bar.labels{font-size:12px;color:#506778;pointer-events:none}
+.bar span:last-child{color:var(--teal);font-weight:750}
+.bar .track{margin:0}.pin small{display:block;margin:1px 0 0;font-size:11px;color:#476479}
+.pin[aria-pressed=true] small{color:#dbfff8}.pin span{text-align:center}
+.metric .note{color:#34605b}.breakdown{font-size:12px;margin-top:8px;border-top:1px solid #c6e2db;padding-top:7px}
+.breakdown b{font-size:16px;display:block}.breakdown div{flex:1}
+#sample{font-size:12px}#detail{flex-shrink:0}
+#export{white-space:nowrap}
+#route{min-height:22px}.maphead{pointer-events:none}
+#good{margin-top:14px}#progress{max-width:100%}
+.config .note,.compare .note{margin-top:10px}
+.body td:nth-child(n+2){white-space:nowrap;text-align:right}
+.body th:nth-child(n+2){text-align:right}
+#content a{display:inline-block;padding:3px 0}
+@media(max-width:910px){.bar{grid-template-columns:106px 1fr 70px 66px 86px;gap:7px}.pin span{font-size:12px;padding:4px 7px}.maphead span{font-size:11px}.info{padding:16px}.row{gap:6px}}
+@media(max-width:740px){.mapBox{height:clamp(360px,92vw,440px)}.info{padding:16px}.metric{margin:10px 0}.pin small{font-size:10px}.bar{grid-template-columns:1fr 54px 54px 65px;gap:3px;font-size:12px;padding:10px 3px}.bar .track,.bar .spacer{display:none}.bar.labels{font-size:10px}.compare{padding:14px 10px}.bar span:first-child{white-space:nowrap}.big{font-size:36px}.body td{font-size:12px}.vote{padding:10px 2px}.pin.below:last-child span{transform:translateX(0)}.pin:nth-child(3) span{transform:translateX(11px)}.tag{font-size:11px}.controls{gap:15px}.mapfoot{bottom:6px}.link{font-size:12px}.maphead b{font-size:14px}.intro p{font-size:13px}}
+@media(max-width:365px){.bar{grid-template-columns:1fr 46px 43px 59px;font-size:11px}.breakdown{font-size:11px}.help{font-size:11px}.brand{font-size:15px}.info h2{font-size:20px}.compare h3{font-size:13px}.compare .action{font-size:11px}.maphead span{max-width:140px}.maphead{top:8px}.geoBtn{top:8px;right:8px}.pin span{font-size:11px}.tag{padding:4px}.body{padding:11px}}
+@media(max-width:1000px){.pin:nth-child(4) span{transform:translateX(-24px)}.pin:last-child span{transform:translateX(-4px)!important}.mapBox.real .pin:nth-child(4) span{transform:translateX(-22px)}}
+@media(max-width:365px){.bar{grid-template-columns:1fr 44px 51px 55px;padding:9px 1px;gap:2px;font-size:10.5px}.bar.labels{font-size:10px}.bar span{white-space:nowrap}.vote{font-size:13px}.intro h1{font-size:clamp(15px,5.55vw,19px)}.pin span{font-size:10px;padding:4px 6px}.pin small{font-size:9px}.maphead span{font-size:10px}.pin:nth-child(4) span{transform:translateX(-22px)}.compare{padding:12px 7px}.breakdown b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:740px){.bar{grid-template-columns:1fr 48px 52px 67px;font-size:11px;gap:2px}.bar span{white-space:nowrap}}@media(max-width:345px){.bar{font-size:10px;grid-template-columns:1fr 42px 47px 58px}}
+</style>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="22" height="22" rx="5"/><path d="M5 16h22M11 25l-4 4m14-4 4 4M10 20h2m8 0h2M11 9l3 3 6-6"/></svg>ホームで一票<span class="beta">横浜市</span></div><button class="help" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.3"/></svg>計算方法と出典</button></div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">横浜市　／　相鉄・東急沿線の5駅</div><h1>乗り換えの間に、投票できたら？</h1><p>全国どこに住んでいても投票できるとしたら？ 地図の駅をタップして、新たに投票する人数を比べてみましょう。</p></div>
+<div class="grid">
+<section class="panel mapBox" id="map" aria-label="駅を選ぶ地図">
+<svg class="art" viewBox="0 0 620 510" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="blocks" width="56" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)"><path d="M0 0h56v72H0zM0 30h56M30 30v42M15 0v30" fill="none" stroke="white" stroke-width="1.3" opacity=".8"/></pattern></defs>
+<rect width="620" height="510" fill="#e9f0ec"/><rect width="620" height="510" fill="url(#blocks)"/>
+<g fill="#cce5d4"><path d="M0 0H133L87 64 27 76 0 115ZM230 0h85l7 56-29 36-72-23ZM0 209l59-30 48 31-28 62-79 7ZM132 151l74-43 48 45-22 37-60 21ZM377 420l67-18 4 64-62 16-29-15ZM97 502l64-37 33 45H90ZM329 149l55-32 26 26-25 25-65 16Z"/></g>
+<g fill="none" stroke="white" stroke-width="5"><path d="M-15 305L122 263 178 223 317 180 440 67 604-10M-15 472L101 428 212 445 341 406 414 333 647 238M41-5L86 119 178 223 203 363 279 525M620 315L481 290 381 267 300 216 285 75 281-15M92 535L117 355 94 314 79 197 99 116 186-15M639 44L513 149 511 235 481 290 517 384 504 510M413 526L414 333 360 260 365 200 398 159 449-20"/></g>
+<g fill="none" stroke="#b0dce6" stroke-width="9"><path d="M-5 60C96 131 143 77 229 117S329 221 414 149 512 227 570 176 608 141 635 171"/><path d="M0 362Q55 339 106 341T214 376 326 385 460 430 580 415" stroke-width="5"/></g>
+<path fill="#bedfe9" d="M620 353l-37 11 10 29-23 8-10-26-23 10 14 39-38 19 14 31-26 13-6 23h125Z"/>
+<g fill="none" stroke="#a1b3ba" stroke-dasharray="5 5" stroke-width="2"><path d="M-6 95L70 129 114 122 197 171 260 142 287 157 315 242 285 329 332 367 328 520M375 0L346 108 403 148 416 255 475 269 506 358 620 337M0 439L150 414 285 329"/></g>
+<g fill="#779388" font-size="18" font-weight="600" letter-spacing="5"><text x="56" y="240">旭区</text><text x="241" y="92">都筑区</text><text x="464" y="247">港北区</text><text x="145" y="460">保土ケ谷区</text><text x="376" y="390">神奈川区</text></g></svg>
+<div class="tiles" id="tiles"></div><svg class="rail" id="rail" aria-hidden="true"></svg><div id="pins" class="pins"></div>
+<div class="maphead"><b id="mapTitle">横浜沿線マップ</b><span>平日　始発〜終電</span></div>
+<button class="action geoBtn" id="geo"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></svg><span id="geoText">地理院地図</span></button>
+<div class="mapfoot" id="legend"></div></section>
+<section class="panel info" id="result" aria-live="polite">
+<div class="row"><h2 id="station"></h2><span class="tag">仮定に基づく試算</span></div>
+<div id="route" class="caption"></div>
+
+<div class="metric">
+<p>新たに投票する人</p>
+<div><strong class="big" id="voters"></strong><span class="unit">人</span></div>
+<div style="font-size:13px">全国投票率　<strong id="delta"></strong> ポイント</div>
+<div class="row breakdown"><div>基本分<b id="base"></b></div><div>待ち時間分<b id="bonus"></b></div><div>グッド補正<b id="plus"></b></div></div>
+</div>
+<div class="row"><b id="waitlabel"></b><strong class="n" id="share"></strong></div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<div class="row"><span class="note" id="sample"></span><button class="link" id="detail">乗り換えの内訳を見る ↗</button></div>
+<button class="vote" id="good"><svg viewBox="0 0 24 24"><path d="M7 10l4-5 1-3q4 0 3 5l-1 2h6q2 0 1 4l-2 7q-.5 1-2 1h-6l-4-1M3 9h4v12H3z"/></svg><span id="goodLabel"></span></button>
+<p class="note center" id="saveInfo"></p>
+
+</section></div>
+<section class="panel config">
+<div class="row"><h3>試算の条件を変える</h3><button id="reset" class="link">初期値に戻す</button></div>
+<div class="controls">
+<label><span class="row">投票に必要な時間<output id="minVal"></output></span><input aria-label="投票に必要な時間" id="mins" type="range" min="1" max="20" value="5"></label>
+<label><span class="row">基本利用率<output id="useVal"></output></span><input aria-label="基本利用率" id="use" type="range" min="0" max="50" value="5"></label>
+<label><span class="row">時間が足りるときの加算率<output id="extraVal"></output></span><input aria-label="加算率" id="extra" type="range" min="0" max="50" value="10"></label>
+</div><p class="note" id="scenario"></p>
+</section>
+<section class="panel compare"><div class="row"><h3>同じ条件で5駅を比べる</h3><button id="export" class="action">CSVを保存 ↓</button></div>
+<div class="bar labels"><span>駅名</span><span class="spacer"></span><span id="barLabel"></span><span>新規投票</span><span>全国 (pt)</span></div>
+<div id="bars"></div><p class="note">各駅に単独で設置した場合の試算です。同じ人が複数の駅を使うため、5駅の人数は合算できません。内訳と合計は別々に四捨五入しています。</p>
+</section>
+<footer>アーバンデータチャレンジ　｜　2026年3月改正の平日ダイヤ・2024年度の乗降人員<br>駅の利用規模と仮定から計算したシミュレーションです。実際の選挙結果や投票所の案内には使えません。</footer></main>
+<dialog id="modal"><div class="dhead row"><h2 id="title"></h2><button class="close" aria-label="閉じる" id="close">×</button></div><div class="body" id="content"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ja-JP');
+
+const stations=[
+ ['二俣川',35.46339,139.53237,.145,.78],
+ ['西谷',35.47807,139.56552,.332,.585],
+ ['羽沢横浜国大',35.48123,139.58614,.525,.55],
+ ['新横浜',35.507,139.617,.677,.385],
+ ['日吉',35.5534,139.6468,.87,.205]
+];
+const data=[{"name": "二俣川", "q": 77768, "memo": "相鉄", "counts": [337, 325, 9, 3, 0, 0, 337], "ok": [337, 296, 240, 160, 107, 75, 51, 34, 21, 12, 8, 5, 2, 1, 1, 1, 0, 0, 0, 0], "groups": [{"route": "下り　いずみ野線 → 本線", "counts": [121, 118, 2, 1, 0, 0, 121], "ok": [121, 109, 91, 33, 17, 8, 6, 4, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　本線 → いずみ野線", "counts": [216, 207, 7, 2, 0, 0, 216], "ok": [216, 187, 149, 127, 90, 67, 45, 30, 19, 11, 7, 5, 2, 1, 1, 1, 0, 0, 0, 0]}]}, {"name": "西谷", "q": 28752, "memo": "相鉄", "counts": [776, 709, 31, 23, 13, 0, 763], "ok": [763, 661, 573, 478, 392, 345, 311, 274, 234, 201, 153, 141, 130, 116, 109, 88, 82, 72, 53, 37], "groups": [{"route": "上り　横浜方面 → JR直通", "counts": [199, 181, 1, 4, 13, 0, 186], "ok": [186, 171, 163, 156, 148, 144, 140, 132, 124, 103, 96, 91, 86, 78, 75, 61, 56, 51, 43, 28]}, {"route": "上り　横浜方面 → 東急直通", "counts": [199, 188, 2, 9, 0, 0, 199], "ok": [199, 190, 173, 157, 137, 120, 106, 89, 71, 66, 45, 39, 36, 32, 31, 24, 23, 19, 9, 8]}, {"route": "上り　東急直通 → 横浜方面", "counts": [94, 78, 12, 4, 0, 0, 94], "ok": [94, 67, 53, 37, 17, 8, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "上り　JR直通 → 横浜方面", "counts": [46, 38, 7, 1, 0, 0, 46], "ok": [46, 34, 15, 7, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　直通・いずみ野線 → 本線", "counts": [35, 35, 0, 0, 0, 0, 35], "ok": [35, 30, 23, 7, 6, 5, 4, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　横浜発・本線 → いずみ野線", "counts": [61, 59, 2, 0, 0, 0, 61], "ok": [61, 58, 53, 50, 43, 36, 31, 29, 24, 21, 10, 9, 7, 5, 3, 3, 3, 2, 1, 1]}, {"route": "下り　直通・本線 → いずみ野線", "counts": [54, 50, 1, 3, 0, 0, 54], "ok": [54, 54, 43, 36, 28, 24, 21, 17, 10, 7, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]}, {"route": "下り　横浜発・いずみ野線 → 本線", "counts": [39, 36, 1, 2, 0, 0, 39], "ok": [39, 25, 22, 20, 10, 6, 4, 4, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　横浜発・西谷止まり → 二俣川方面", "counts": [41, 37, 4, 0, 0, 0, 41], "ok": [41, 25, 23, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　東急直通・西谷止まり → 二俣川方面", "counts": [8, 7, 1, 0, 0, 0, 8], "ok": [8, 7, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]}, {"name": "羽沢横浜国大", "q": 8942, "memo": "相鉄からJR直通分を控除", "counts": [148, 143, 0, 0, 5, 0, 143], "ok": [143, 143, 143, 143, 131, 124, 114, 103, 97, 81, 77, 73, 59, 43, 37, 37, 34, 26, 23, 20], "groups": [{"route": "上り　東急直通 → JR直通", "counts": [102, 97, 0, 0, 5, 0, 97], "ok": [97, 97, 97, 97, 95, 91, 87, 78, 75, 70, 67, 63, 55, 40, 35, 35, 32, 25, 22, 19]}, {"route": "上り　JR直通 → 東急直通", "counts": [46, 46, 0, 0, 0, 0, 46], "ok": [46, 46, 46, 46, 36, 33, 27, 25, 22, 11, 10, 10, 4, 3, 2, 2, 2, 1, 1, 1]}]}, {"name": "新横浜", "q": 76907, "memo": "相鉄・東急の境界をまたぐ分を各社から控除", "counts": [69, 67, 1, 0, 1, 0, 68], "ok": [68, 67, 65, 62, 59, 55, 50, 45, 33, 21, 20, 19, 18, 16, 15, 13, 12, 11, 1, 0], "groups": [{"route": "下り　新横浜止まり → 相鉄方面", "counts": [69, 67, 1, 0, 1, 0, 68], "ok": [68, 67, 65, 62, 59, 55, 50, 45, 33, 21, 20, 19, 18, 16, 15, 13, 12, 11, 1, 0]}]}, {"name": "日吉", "q": 188797, "memo": "東横130,309＋目黒50,029＋新横浜8,459", "counts": [631, 519, 93, 0, 4, 15, 612], "ok": [612, 464, 297, 193, 121, 81, 56, 46, 13, 4, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0], "groups": [{"route": "上り　東横線（横浜側） → 目黒線", "counts": [273, 233, 23, 0, 2, 15, 256], "ok": [256, 209, 133, 76, 37, 21, 9, 7, 4, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "上り　目黒線（新横浜側） → 東横線", "counts": [124, 89, 35, 0, 0, 0, 124], "ok": [124, 72, 46, 33, 25, 18, 16, 13, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　目黒線日吉止まり → 東急新横浜線", "counts": [117, 112, 4, 0, 1, 0, 116], "ok": [116, 112, 70, 50, 36, 24, 15, 12, 7, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"route": "下り　目黒線日吉止まり → 東横線横浜方面", "counts": [117, 85, 31, 0, 1, 0, 116], "ok": [116, 71, 48, 34, 23, 18, 16, 14, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]}]}];
+const refs=[["相鉄上 平日上り", "https://cdn.sotetsu.co.jp/media/2026/train/stations/download/timetable-01-260314-jE9.pdf"], ["相鉄下 平日下り", "https://cdn.sotetsu.co.jp/media/2026/train/stations/download/timetable-02-260314-L6y.pdf"], ["相鉄各駅 ダイヤ改正・駅別時刻表", "https://www.sotetsu.co.jp/news/train/info-train-2026-03-02/"], ["JR 羽沢横浜国大上り", "https://timetables.jreast.co.jp/2612/timetable/tt1749/1749020.html"], ["東急・日吉 東横線上り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00007245&updown=0"], ["東急・日吉 目黒線上り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000791&stCd=00007245&updown=0"], ["東急・新綱島 東急新横浜線上り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00001279&stCd=00009808&updown=0"], ["東急・綱島 東横線上り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00002483&updown=0"], ["東急・日吉発 東急新横浜線下り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00001279&stCd=00007245&updown=1"], ["東急・日吉 東横線下り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00007245&updown=1"], ["東急・武蔵小杉 目黒線下り", "https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000791&stCd=00007965&updown=1"], ["相鉄 2024年度 駅別乗降人員", "https://cdn.sotetsu.co.jp/media/2025/sustainability/reports/joko2024.pdf"], ["相鉄グループ ハンドブック 2025–2026（直通分）", "https://cdn.sotetsu.co.jp/media/2025/about/services/pdf/sotetsu-group-handBook_2025-2026.pdf#page=35"], ["東急 2024年度 乗降人員", "https://www.tokyu.co.jp/railway/company/business/passengers/2024/"], ["各駅の乗降人員 東急新横浜線（相鉄分）", "https://www.train-media.net/report/2510/joukou.pdf#page=43"], ["IPU 第51回衆院選 全国有権者数", "https://data.ipu.org/parliament/JP/JP-LC01/election/JP-LC01-E20260208/"]];
+const notes={"対象": "2026年3月14日改正の平日通常ダイヤ。始発から終電まで。翌日未明は24時台表記。投票所の開設時間による制限なし。", "単位": "到着列車×乗換先方面を1件とする。乗客数や時間帯で重みづけしない。速達・着席目的、乗れる列車の見送りは対象外。", "接続": "到着と同じ分に出る列車、接続不可と注記された組は利用できない。対象方面の次に乗れる列車の発車時刻から元の到着時刻を引く。両方に当たる場合は注記に分類。", "除外": "営業日内に後続がない23件と日吉で到着時刻不明の15本を除外。最終列車にも発車前で乗れる場合は接続可能。", "分母": "判定件数＝直接接続＋同分から再接続＋注記から再接続。5分ちょうどを含む。割合は列車の接続機会ベース。", "精度": "同一ホームを想定。個々の列車の番線・開扉方向、秒単位の可否、遅延や混雑は未確認。運行案内には使えない。", "二俣川": "下りの本線といずみ野線の相互乗換。駅始発は到着側から除外。", "西谷上り": "横浜方面とJR・東急直通の相互乗換。JRと東急は別方面として集計。", "西谷下り": "当初候補は横浜発と直通の間で本線・いずみ野線を乗り換える場合、または西谷止まりから別系統の二俣川方面に乗る場合。再接続時は行き先の方面を維持し、出発系統を問わず最初の便を選択。", "羽沢横浜国大": "上りの東急直通とJR直通の相互乗換。", "新横浜": "東急新横浜線の新横浜止まりから下り相鉄方面へ。中線で相鉄下り側に降りられると仮定。", "日吉上り": "横浜側から来た東横線→目黒線、新横浜側からの目黒線→東横線。到着時刻不明の東横線通勤特急15本を除外。", "日吉下り": "目黒線の日吉止まりから東急新横浜線と東横線横浜方面を別々に集計。途中駅止まりを含む。", "乗降人員": "2024年度の1日平均。羽沢横浜国大は34,672−25,730。新横浜は相鉄66,402−38,835と東急87,976−38,636の合計。日吉は東急3路線合計。", "解釈": "乗降人員の半分で利用規模を近似。実際の乗換人数・市内在住者・重複は未調整。各駅の推計は合算不可。成人割合86%、棄権率43.74%、基本利用率5%、加算率10%は仮定。", "注意": "公開時刻表に基づく独自集計。元の時刻表のオープンライセンスは未確認。"};
+const key='home-vote-local-v2', electorate=103211223;
+const pct=x=>(x*100).toFixed(2)+'%', person=x=>fmt(Math.round(x))+'人';
+let selected=0, geo=false, saved=true, liked=null;
+try{
+ const stored=JSON.parse(localStorage.getItem(key)||'[]');
+ if(Array.isArray(stored)){
+  const valid=stored.filter(i=>Number.isInteger(i)&&i>=0&&i<data.length);
+  liked=valid.pop()??null;
+  if(stored.length>1)localStorage.setItem(key,JSON.stringify(liked===null?[]:[liked]));
+ }
+}catch{saved=false}
+function calc(i){
+ const d=data[i],m=+$('mins').value, ok=d.ok[m-1],n=d.counts[6],share=ok/n;
+ const pool=d.q/2*.86*.4374,base=pool*(+$('use').value/100);
+ const bonus=pool*share*(+$('extra').value/100),g=Number(liked===i),v=base+bonus+g;
+ return {m,ok,n,share,base,bonus,g,v,delta:v/electorate*100};
+}
+function choose(i){selected=i;render()}
+function render(){
+ const d=data[selected],r=calc(selected);
+ $('station').textContent=d.name+'駅';
+ $('route').textContent='1日平均乗降人員　'+fmt(d.q)+'人（2024年度）';
+ $('delta').textContent='+'+r.delta.toFixed(6);
+ $('voters').textContent='+'+fmt(Math.round(r.v));
+ $('base').textContent=person(r.base);
+ $('bonus').textContent='+'+person(r.bonus);
+ $('plus').textContent='+'+r.g+'人';
+ $('waitlabel').textContent=r.m+'分以上待つ乗り換え';
+ $('share').textContent=pct(r.share);
+ $('progress').style.width=pct(r.share);
+ $('sample').textContent=fmt(r.n)+'件中 '+fmt(r.ok)+'件';
+ $('minVal').textContent=r.m+'分';
+ $('useVal').textContent=$('use').value+'%';
+ $('extraVal').textContent='+'+$('extra').value+'pt';
+ $('scenario').textContent='投票に行く予定のなかった人のうち、待ち時間が'+r.m+'分未満なら'+$('use').value+'%、'+r.m+'分以上なら'+(+$('use').value+ +$('extra').value)+'%が新たに投票すると仮定します。';
+ $('good').setAttribute('aria-pressed',String(!!r.g));
+ $('goodLabel').textContent=r.g?'グッド済み　1 ｜ 取り消す':liked===null?'この駅にグッドを送る':'この駅にグッドを移す';
+ $('saveInfo').textContent=(saved?'このブラウザだけに保存':'この画面を開いている間のみ有効')+'。5駅のうち1駅だけ＋1人。'+(liked!==null&&!r.g?'現在は'+data[liked].name+'駅に付いています。':'');
+ $('bars').replaceChildren();
+ $('barLabel').textContent=r.m+'分以上';
+ data.forEach((d,i)=>{
+  const x=calc(i),p=$('pin'+i),btn=document.createElement('button');
+  p.setAttribute('aria-pressed',String(i===selected));
+  p.setAttribute('aria-label',d.name+'駅、新規投票者数'+person(x.v));
+  p.querySelector('small').textContent='+'+person(x.v);
+  btn.className='bar'+(selected===i?' active':'');
+  btn.setAttribute('aria-pressed',String(i===selected));
+  btn.innerHTML='<span>'+d.name+(x.g?' ✓':'')+'</span><div class="track"><div class="fill" style="width:'+pct(x.share)+'"></div></div><span>'+pct(x.share)+'</span><span>'+person(x.v)+'</span><span>+'+x.delta.toFixed(6)+'</span>';
+  btn.onclick=()=>{choose(i);$('map').scrollIntoView({block:'start'});$('pin'+i).focus({preventScroll:true})};$('bars').append(btn)
+ });
+}
+$('good').onclick=()=>{
+ liked=liked===selected?null:selected;
+ try{localStorage.setItem(key,JSON.stringify(liked===null?[]:[liked]));saved=true}catch{saved=false}
+ render();
+};
+for(const id of ['mins','use','extra'])$(id).oninput=render;
+$('reset').onclick=()=>{for(const id of ['mins','use','extra'])$(id).value=$(id).defaultValue;render()};
+function show(title,body){$('title').textContent=title;$('content').innerHTML=body;$('modal').showModal();$('modal').scrollTop=0}
+$('close').onclick=()=>$('modal').close();
+$('detail').onclick=()=>{
+ const d=data[selected],r=calc(selected),c=d.counts;
+ const lines=d.groups.map(g=>'<tr><td>'+g.route+'</td><td>'+g.ok[r.m-1]+' / '+g.counts[6]+'</td><td>'+pct(g.ok[r.m-1]/g.counts[6])+'</td></tr>').join('');
+ const desc=Object.entries(notes).filter(([k])=>k.startsWith(d.name)).map(([k,v])=>'<p>'+v+'</p>').join('');
+ show(d.name+'駅の乗り換え','<h3>平日・始発から終電まで</h3>'+desc+
+ '<table><thead><tr><th>到着側 → 乗り換え先</th><th>'+r.m+'分以上 / 全件</th><th>割合</th></tr></thead><tbody>'+lines+
+ '<tr class="ok"><td>駅全体</td><td>'+r.ok+' / '+r.n+'</td><td>'+pct(r.share)+'</td></tr></tbody></table>'+
+ '<h3>候補'+c[0]+'件の内訳</h3><p>最初の列車に接続できたのは'+c[1]+'件です。同時刻の発車を飛ばした'+c[2]+'件と、接続不可の注記があった'+c[3]+'件を加え、合計'+r.n+'件で計算しました。</p>'+
+ '<p>当日の後続なし '+c[4]+'件、到着時刻不明 '+c[5]+'件は分母から除外しています。注記と同時刻が重なる場合は注記に数えます。</p>'+
+ '<h3>1日平均の乗降人員</h3><p>'+fmt(d.q)+'人。'+d.memo+'。</p><p class="note">'+notes['精度']+'</p>');
+};
+$('help').onclick=()=>show('計算方法と出典',
+ '<h3>1　乗り換えに何分あるか</h3><p>'+notes['対象']+notes['単位']+'</p><p>'+notes['接続']+notes['除外']+'</p>'+
+ '<p>例えば8時着、8時発、次発8時8分なら、待ち時間は8分です。必要時間ちょうども含めます。</p><p>'+notes['精度']+'</p>'+
+ '<h3>2　新たに投票する人数</h3><p>対象規模 ＝ 1日平均乗降人員 ÷ 2 × 86% × 43.74%</p><p>基本分 ＝ 対象規模 × 基本利用率<br>待ち時間分 ＝ 対象規模 × 必要時間以上待つ接続の割合 × 加算率<br>新規投票者数 ＝ 基本分 ＋ 待ち時間分 ＋ グッド数</p><p>'+notes['解釈']+'棄権率はモデルの設定で、下記選挙の実績とは異なります。</p>'+
+ '<p>グッドは同じブラウザで1駅だけに付けられます。別の駅に付けると前の駅から移り、同じ駅でもう一度押すと取り消せます。他の人とは共有されません。</p>'+
+ '<h3>3　全国の投票率の変化</h3><p>居住地を問わず、全国の有権者が任意の駅の期日前投票所で、自分の選挙区の投票を行えると仮定します。</p><p>上昇幅（ポイント）＝ 丸め前の新規投票者数 ÷ 103,211,223 × 100。分母は2026年2月8日の衆議院議員総選挙、全国の比例代表（国内＋在外）の有権者数です。</p>'+
+ '<h3>資料と出典</h3><p>'+notes['乗降人員']+'</p><p>'+notes['注意']+'</p><ul>'+
+ refs.map(([name,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a></li>').join('')+
+ '</ul><p class="note">通常は模式図を表示します。地理院地図に切り替えた場合は、国土地理院の淡色地図を読み込み、駅と概略線を重ねます。</p>');
+$('export').onclick=()=>{
+ const rows=[['駅名','1日平均乗降人員','必要時間_分','判定件数','該当件数','該当割合_pct','基本利用率_pct','加算率_pct','基本分_人','待ち時間分_人','グッド','新規投票者数_人','全国投票率上昇幅_ポイント','成人割合_pct','棄権率_pct','全国有権者数']];
+ data.forEach((d,i)=>{const r=calc(i);rows.push([d.name,d.q,r.m,r.n,r.ok,(r.share*100).toFixed(4),$('use').value,$('extra').value,r.base.toFixed(3),r.bonus.toFixed(3),r.g,Math.round(r.v),r.delta.toFixed(6),86,43.74,electorate])});
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='ホームで一票_平日'+$('mins').value+'分以上.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)
+};
+stations.forEach(([name],i)=>{
+ const b=document.createElement('button');b.className='pin'+([2,4].includes(i)?' below':'');b.id='pin'+i;b.setAttribute('aria-label',name+'駅');
+ b.innerHTML='<i></i><span>'+name+'<small></small></span>';b.onclick=()=>choose(i);$('pins').append(b)
+});
+let seq=0;
+function draw(){
+ $('map').classList.toggle('real',geo);const w=$('map').clientWidth,h=$('map').clientHeight,rev=++seq;
+ const z=w>650?13:12,scale=256*2**z;
+ const xy=([,lat,lon])=>[(lon+180)/360*scale,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*scale];
+ const raw=stations.map(xy),x0=raw[0][0],y0=raw[4][1],dx=raw[4][0]-x0,dy=raw[0][1]-y0;
+ const k=Math.min((w-88)/dx,(h-149)/dy),left=(w-dx*k)/2,top=90+(h-149-dy*k)/2;
+ const points=stations.map((s,i)=>geo?[left+(raw[i][0]-x0)*k,top+(raw[i][1]-y0)*k]:[w*s[3],h*s[4]]);
+ $('tiles').replaceChildren();$('geoText').textContent=geo?'路線図に戻る':'地理院地図';
+ $('mapTitle').textContent=geo?'横浜市・駅の位置':'横浜沿線マップ';
+ $('legend').innerHTML=geo?'<a target="_blank" rel="noopener" href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 淡色地図</a> ・ 駅間は概略':'<span style="background:#16749e"></span>相鉄 <span style="background:#d45a50"></span>東急　模式図';
+ document.querySelector('.art').style.visibility=geo?'hidden':'visible';
+ if(geo){
+  const x=x0-left/k,y=y0-top/k,d=256*k;
+  for(let a=Math.floor(x/256);a<=(x+w/k)/256;a++)for(let b=Math.floor(y/256);b<=(y+h/k)/256;b++){
+   const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.style.cssText='left:'+((256*a-x)*k)+'px;top:'+((256*b-y)*k)+'px;width:'+(d+0.6)+'px;height:'+(d+0.6)+'px';
+   img.onerror=()=>{if(seq===rev&&geo){geo=false;draw();$('mapTitle').textContent='模式図（地図取得失敗）'}};
+   img.src='https://cyberjapandata.gsi.go.jp/xyz/pale/'+z+'/'+a+'/'+b+'.png';$('tiles').append(img)
+  }
+ }
+ const [A,B,C,D,E]=points;
+ function line(path,c,width=6){return '<path d="'+path+'" stroke="white" stroke-width="'+(width+4)+'"/><path d="'+path+'" stroke="'+c+'" stroke-width="'+width+'"/>'}
+ const blue='#16749e',red='#d45a50';
+ let rail=line('M'+A+' L'+B+' '+C+' '+D,blue)+line('M'+D+' L'+E,red);
+ if(!geo){
+  rail+=line('M'+A+' L-10 '+h*.9,blue,4)+line('M'+A+' L'+w*.18+' '+(h+5),blue,4)+line('M'+B+' L'+w*.44+' '+h*.72+' '+w*.83+' '+h*.81,blue,3)+line('M'+C+' L'+w*.535+' '+h*.28+' '+w*.61+' -5','#729881',3)+line('M'+E+' L'+w*.92+' -5',red,4);
+  rail+='<g fill="#4c6974" stroke="white" stroke-width="3" paint-order="stroke" font-size="12" font-weight="600"><text x="83%" y="86%" text-anchor="middle">横浜</text><text x="45%" y="22%" text-anchor="end">JR新宿方面</text></g>';
+ }
+ $('rail').innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+rail+'</g>';
+ points.forEach(([x,y],i)=>{const p=$('pin'+i);p.style.left=x+'px';p.style.top=y+'px';p.classList.toggle('below',geo?[0,2].includes(i):[2,4].includes(i));
+ if(geo&&i===4)p.classList.add('below');
+ if(geo&&i===0)p.classList.remove('below');
+ if(geo&&i===1)p.querySelector('span').style.transform='translateX(-7px)';else p.querySelector('span').style.transform='';
+ });
+}
+$('geo').onclick=()=>{geo=!geo;draw()};new ResizeObserver(draw).observe($('map'));
+
+render();draw();
+</script>
+</html>
