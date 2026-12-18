@@ -1,0 +1,37 @@
+﻿区分,項目,内容,参照URL
+集計方法,制度の仮定,居住地を問わず、全国の有権者が任意の駅の期日前投票所で、自分の選挙区の投票を行えると仮定します。,
+集計方法,対象,2026年3月14日改正の平日通常ダイヤ。始発から終電まで。翌日未明は24時台表記。投票所の開設時間による制限なし。,
+集計方法,単位,到着列車×乗換先方面を1件とする。乗客数や時間帯で重みづけしない。速達・着席目的、乗れる列車の見送りは対象外。,
+集計方法,接続,到着と同じ分に出る列車、接続不可と注記された組は利用できない。対象方面の次に乗れる列車の発車時刻から元の到着時刻を引く。両方に当たる場合は注記に分類。,
+集計方法,除外,営業日内に後続がない23件と日吉で到着時刻不明の15本を除外。最終列車にも発車前で乗れる場合は接続可能。,
+集計方法,分母,判定件数＝直接接続＋同分から再接続＋注記から再接続。5分ちょうどを含む。割合は列車の接続機会ベース。,
+集計方法,精度,同一ホームを想定。個々の列車の番線・開扉方向、秒単位の可否、遅延や混雑は未確認。運行案内には使えない。,
+集計方法,二俣川,下りの本線といずみ野線の相互乗換。駅始発は到着側から除外。,
+集計方法,西谷上り,横浜方面とJR・東急直通の相互乗換。JRと東急は別方面として集計。,
+集計方法,西谷下り,当初候補は横浜発と直通の間で本線・いずみ野線を乗り換える場合、または西谷止まりから別系統の二俣川方面に乗る場合。再接続時は行き先の方面を維持し、出発系統を問わず最初の便を選択。,
+集計方法,羽沢横浜国大,上りの東急直通とJR直通の相互乗換。,
+集計方法,新横浜,東急新横浜線の新横浜止まりから下り相鉄方面へ。中線で相鉄下り側に降りられると仮定。,
+集計方法,日吉上り,横浜側から来た東横線→目黒線、新横浜側からの目黒線→東横線。到着時刻不明の東横線通勤特急15本を除外。,
+集計方法,日吉下り,目黒線の日吉止まりから東急新横浜線と東横線横浜方面を別々に集計。途中駅止まりを含む。,
+集計方法,乗降人員,"2024年度の1日平均。羽沢横浜国大は34,672−25,730。新横浜は相鉄66,402−38,835と東急87,976−38,636の合計。日吉は東急3路線合計。",
+集計方法,解釈,乗降人員の半分で利用規模を近似。実際の乗換人数・市内在住者・重複は未調整。各駅の推計は合算不可。成人割合86%、棄権率43.74%、基本利用率5%、加算率10%は仮定。,
+集計方法,注意,公開時刻表に基づく独自集計。元の時刻表のオープンライセンスは未確認。,
+出典,相鉄上,平日上り,https://cdn.sotetsu.co.jp/media/2026/train/stations/download/timetable-01-260314-jE9.pdf
+出典,相鉄下,平日下り,https://cdn.sotetsu.co.jp/media/2026/train/stations/download/timetable-02-260314-L6y.pdf
+出典,相鉄各駅,ダイヤ改正・駅別時刻表,https://www.sotetsu.co.jp/news/train/info-train-2026-03-02/
+出典,JR,羽沢横浜国大上り,https://timetables.jreast.co.jp/2612/timetable/tt1749/1749020.html
+出典,東急・日吉,東横線上り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00007245&updown=0
+出典,東急・日吉,目黒線上り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000791&stCd=00007245&updown=0
+出典,東急・新綱島,東急新横浜線上り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00001279&stCd=00009808&updown=0
+出典,東急・綱島,東横線上り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00002483&updown=0
+出典,東急・日吉発,東急新横浜線下り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00001279&stCd=00007245&updown=1
+出典,東急・日吉,東横線下り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000790&stCd=00007245&updown=1
+出典,東急・武蔵小杉,目黒線下り,https://transfer.navitime.biz/tokyu/pc/diagram/TrainDiagram?rrCd=00000791&stCd=00007965&updown=1
+出典,相鉄 2024年度 駅別乗降人員,乗降人員・有権者数,https://cdn.sotetsu.co.jp/media/2025/sustainability/reports/joko2024.pdf
+出典,相鉄グループ ハンドブック 2025–2026（直通分）,乗降人員・有権者数,https://cdn.sotetsu.co.jp/media/2025/about/services/pdf/sotetsu-group-handBook_2025-2026.pdf#page=35
+出典,東急 2024年度 乗降人員,乗降人員・有権者数,https://www.tokyu.co.jp/railway/company/business/passengers/2024/
+出典,各駅の乗降人員 東急新横浜線（相鉄分）,乗降人員・有権者数,https://www.train-media.net/report/2510/joukou.pdf#page=43
+出典,IPU 第51回衆院選 全国有権者数,乗降人員・有権者数,https://data.ipu.org/parliament/JP/JP-LC01/election/JP-LC01-E20260208/
+利用条件,相鉄,公開前に確認,https://www.sotetsu.co.jp/terms/
+利用条件,東急,公開前に確認,https://www.tokyu.co.jp/use/
+利用条件,JR東日本,公開前に確認,https://www.jreast.co.jp/site/rules.html
